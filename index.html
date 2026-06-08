@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratoire Dr. Houti</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;family=Questrial&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+    .font-heading { font-family: 'Cormorant Garamond', serif; }
+    .font-body { font-family: 'Questrial', sans-serif; }
+
+    @keyframes slideIn {
+      from { transform: translateX(-60px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.7; }
+    }
+    .animate-slide-in { animation: slideIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-fade-up { animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .delay-200 { animation-delay: 0.2s; opacity: 0; }
+    .delay-400 { animation-delay: 0.4s; opacity: 0; }
+    .delay-600 { animation-delay: 0.6s; opacity: 0; }
+    .delay-800 { animation-delay: 0.8s; opacity: 0; }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.15), transparent);
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(100, 150, 200, 0.4); }
+
+    .dna-line {
+      position: absolute;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(160, 200, 230, 0.3), transparent);
+      animation: pulse-slow 3s ease-in-out infinite;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full font-body">
+  <div id="app" class="h-full w-full relative overflow-auto" style="background: linear-gradient(135deg, #1a2332 0%, #1e3a5f 40%, #2a4a6b 70%, #1a2332 100%);">
+   <!-- Decorative DNA lines -->
+   <div class="dna-line" style="left: 10%; animation-delay: 0s;"></div>
+   <div class="dna-line" style="left: 25%; animation-delay: 1s;"></div>
+   <div class="dna-line" style="left: 75%; animation-delay: 0.5s;"></div>
+   <div class="dna-line" style="left: 90%; animation-delay: 1.5s;"></div><!-- Subtle grid pattern -->
+   <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(0deg, rgba(160,200,230,0.3) 0px, transparent 1px, transparent 60px), repeating-linear-gradient(90deg, rgba(160,200,230,0.3) 0px, transparent 1px, transparent 60px);"></div><!-- Main content area -->
+   <div class="relative z-10 flex items-stretch h-full">
+    <!-- Left half: Glass panel full height -->
+    <div class="w-1/2 glass-panel animate-slide-in flex flex-col items-center justify-center p-12" style="backdrop-filter: blur(25px);">
+     <!-- Top nav inside panel -->
+     <div class="absolute top-0 left-0 w-full flex items-center justify-between px-8 py-5 animate-fade-up">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(160,200,230,0.2); border: 1px solid rgba(160,200,230,0.4);">
+        <i data-lucide="microscope" style="width:20px;height:20px;color:#a0c8e6;"></i>
+       </div><span class="font-heading text-lg tracking-wider" style="color:#a0c8e6;">LAB. DR. HOUTI</span>
+      </div>
+     </div><!-- Central content -->
+     <div class="w-full text-center">
+      <!-- Icon -->
+      <div class="mb-12 animate-fade-up delay-200">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto" style="background: rgba(160,200,230,0.2); border: 1px solid rgba(160,200,230,0.4);">
+        <i data-lucide="flask" style="width:32px;height:32px;color:#a0c8e6;"></i>
+       </div>
+      </div><!-- Title -->
+      <h1 id="main-title" class="font-heading text-5xl font-light leading-tight mb-6 animate-fade-up delay-400" style="color: #e8f0f8;">Laboratoire<br><span class="font-semibold" style="color:#a0c8e6;">Dr. Houti</span></h1><!-- Description - small -->
+      <p id="main-desc" class="text-sm leading-relaxed mb-12 animate-fade-up delay-600 mx-auto max-w-xs" style="color: rgba(200, 220, 240, 0.7);">Excellence et précision au service de votre santé. Analyses médicales avec les technologies les plus avancées.</p><!-- CTA Button -->
+      <div class="animate-fade-up delay-800 w-full">
+       <button id="cta-btn" class="btn-glow w-full flex items-center justify-center gap-3 px-6 py-3 rounded-xl text-sm tracking-wider uppercase font-medium" style="background: linear-gradient(135deg, #4a8ab5, #6baed6); color: #fff; border: 1px solid rgba(160,200,230,0.4);"> <i data-lucide="calendar" style="width:16px;height:16px;"></i> <span id="cta-text">Prendre Rendez-vous</span> </button>
+      </div>
+     </div>
+    </div><!-- Right half: Empty space with background -->
+    <div class="w-1/2"></div>
+   </div>
+  </div>
+  <script>
+    lucide.createIcons();
+
+    const defaultConfig = {
+      site_title: 'Laboratoire Dr. Houti',
+      site_description: 'Excellence et précision au service de votre santé. Nos analyses médicales sont réalisées avec les technologies les plus avancées, dans le respect des normes internationales de qualité.',
+      btn_text: 'Prendre Rendez-vous',
+      background_color: '#1a2332',
+      surface_color: '#a0c8e6',
+      text_color: '#e8f0f8',
+      primary_action_color: '#4a8ab5',
+      secondary_action_color: '#6baed6',
+      font_family: 'Cormorant Garamond',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const title = config.site_title || defaultConfig.site_title;
+      const parts = title.split(' ');
+      const firstWord = parts[0] || '';
+      const rest = parts.slice(1).join(' ');
+      document.getElementById('main-title').innerHTML = `${firstWord}<br><span class="font-semibold" style="color:${config.surface_color || defaultConfig.surface_color};">${rest}</span>`;
+      document.getElementById('main-desc').textContent = config.site_description || defaultConfig.site_description;
+      document.getElementById('cta-text').textContent = config.btn_text || defaultConfig.btn_text;
+
+      const font = config.font_family || defaultConfig.font_family;
+      document.querySelectorAll('.font-heading').forEach(el => el.style.fontFamily = `${font}, serif`);
+
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.getElementById('main-title').style.fontSize = `${baseSize * 3}px`;
+      document.getElementById('main-desc').style.fontSize = `${baseSize}px`;
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => { applyConfig(config); },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['site_title', config.site_title || defaultConfig.site_title],
+        ['site_description', config.site_description || defaultConfig.site_description],
+        ['btn_text', config.btn_text || defaultConfig.btn_text]
+      ])
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a087cf771e13e289',t:'MTc4MDkyMDgwNA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
